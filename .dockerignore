@@ -1,0 +1,9 @@
+Dockerfile
+.dockerignore
+node_modules/
+.next/
+.git/
+README.md
+out/
+.env.local
+My Discord Data Example/

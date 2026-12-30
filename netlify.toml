@@ -1,0 +1,22 @@
+[build]
+  command = "pnpm build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[plugins]]
+  package = "netlify-plugin-submit-sitemap"
+
+	[plugins.inputs]
+
+	baseUrl = "https://discordpackage.com"
+
+	sitemapPath = "/sitemap.xml"
+
+	ignorePeriod = 0
+
+	providers = [
+		"google",
+		"yandex"
+	]
