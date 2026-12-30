@@ -29,7 +29,7 @@ import {
   topGuildsAtom,
 } from "./atoms/data";
 import { useAtom } from "jotai";
-import { driver } from 'driver.js';
+import { driver, type DriveStep } from 'driver.js';
 import "driver.js/dist/driver.css";
 // twe-emoji, will remove if it uses so much bandwidth
 import { Dialog, DialogBackdrop, Transition } from "@headlessui/react";
@@ -873,7 +873,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
       overlayOpacity: 0.75,
       popoverClass: 'driverjs-theme',
       allowClose: false,
-      steps: [
+      steps: ([
         {
           element: "#walkthrough-1",
           popover: {
@@ -1204,7 +1204,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
           },
 
         }
-      ]
+      ] satisfies DriveStep[]).filter((step) => !data?.messagesUnavailable || !step.element?.startsWith("#blur_5")),
     });
 
     driverObj.drive();
@@ -1224,7 +1224,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
   };
 
   return data ? (
-    <div className="h-screen">
+    <div className="dashboard min-h-screen pb-8">
       {loading && (
         <div className="sticky top-0 left-0 w-full z-[999999999] bg-[#2b2d31] text-white p-2 flex items-center justify-center space-x-4 shadow-lg border-b border-gray-700">
            <div className="w-1/3">
@@ -1351,7 +1351,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
         draggable
       />
       <div
-        className="lg:flex sm:flex md:flex items-center lg:mx-10 md:mx-8 mx-2 lg:mt-4 md:mt-4 mt-2"
+        className="dashboard-card dashboard-section flex flex-wrap items-center gap-2"
         id="walkthrough-1"
       >
         <Tippy
@@ -1368,11 +1368,12 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
           animation="scale"
           className="shadow-xl"
         >
-          <div
+          <button
+            type="button"
             onClick={() => {
               beginWalkthrough();
             }}
-            className="button-green text-gray-200 hidden md:flex lg:flex items-center gap-1 h-[90px] lg:ml-2 md:ml-2 sm:ml-2 lg:my-0 md:my-0 sm:my-0 my-2 "
+            className="dashboard-action"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -1382,8 +1383,8 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             >
               <path d="M11 17h2v-6h-2Zm1-8q.425 0 .713-.288Q13 8.425 13 8t-.287-.713Q12.425 7 12 7t-.712.287Q11 7.575 11 8t.288.712Q11.575 9 12 9Zm0 13q-3.475-.875-5.737-3.988Q4 14.9 4 11.1V5l8-3 8 3v6.1q0 3.8-2.262 6.912Q15.475 21.125 12 22Z" />
             </svg>
-            <p>Guide me</p>
-          </div>
+            <span>Guide me</span>
+          </button>
         </Tippy>
         {!data.dataFile ? (
           <Tippy
@@ -1417,7 +1418,8 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             animation="scale"
             className="shadow-xl"
           >
-            <div
+            <button
+              type="button"
               onClick={() => {
                 const data_d = data;
                 data_d.dataFile = true;
@@ -1434,7 +1436,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                   URL.revokeObjectURL(url);
                 }, 100);
               }}
-              className="button-green text-gray-200 flex items-center gap-1 h-[90px] lg:ml-2 md:ml-2 sm:ml-2 lg:my-0 md:my-0 sm:my-0 my-2 "
+              className="dashboard-action"
             >
               <svg
                 className="fill-white cursor-pointer"
@@ -1444,8 +1446,8 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
               >
                 <path d="M5.5 21.6q-1.325 0-2.237-.912-.913-.913-.913-2.238v-4.525H5.5v4.525h12.95v-4.525h3.15v4.525q0 1.325-.912 2.238-.913.912-2.238.912Zm6.5-6.3L5.8 9.125 8.025 6.9l2.4 2.425V1.65h3.15v7.675l2.4-2.425L18.2 9.125Z" />
               </svg>
-              <p> Export Data</p>
-            </div>
+              <span>Export Data</span>
+            </button>
           </Tippy>
         ) : (
           <span className="dark:text-white text-gray-900 ml-1">
@@ -1453,7 +1455,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
           </span>
         )}
         {data?.messagesUnavailable && (
-          <p className="ml-1 text-sm text-gray-700 dark:text-gray-300">
+          <p className="dashboard-notice order-last basis-full text-sm">
             Message statistics are unavailable because this archive has no message data.
           </p>
         )}
@@ -1490,11 +1492,12 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
               animation="scale"
               className="shadow-xl"
             >
-              <div
+              <button
+                type="button"
                 onClick={() => {
                   window.location.reload();
                 }}
-                className="button-green text-gray-200 flex items-center gap-1 h-[90px] lg:ml-2 md:ml-2 sm:ml-2 lg:my-0 md:my-0 sm:my-0 my-2 "
+                className="dashboard-action"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -1505,8 +1508,8 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                   <path d="M11.9 20.85q-3.675 0-6.262-2.588Q3.05 15.675 3.05 12q0-3.675 2.588-6.263Q8.225 3.15 11.9 3.15q1.95 0 3.688.787 1.737.788 2.962 2.288V3.15h2.4v8.225H12.7V9h4.05q-.8-1.25-2.075-1.975Q13.4 6.3 11.9 6.3q-2.375 0-4.037 1.663Q6.2 9.625 6.2 12t1.663 4.038Q9.525 17.7 11.9 17.7q1.775 0 3.238-1.025Q16.6 15.65 17.25 14h3.275q-.725 3-3.125 4.925-2.4 1.925-5.5 1.925Z" />
                 </svg>
 
-                <p> Regenerate Data</p>
-              </div>
+                <span>Regenerate Data</span>
+              </button>
             </Tippy>
           </>
         ) : (
@@ -1514,7 +1517,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
         )}
         <Settings />
       </div>
-      <div className="lg:mx-10 md:mx-8 mx-2 lg:mt-4 mt-2 px-4 py-2 bg-gray-300 dark:bg-[#2b2d31] animate__delay-1s rounded-lg relative group">
+      <div className="dashboard-card dashboard-section relative group">
         <div
           id="blur_1"
           className="absolute right-[10px] top-[10px] z-[999999] lg:hidden md:hidden group-hover:block"
@@ -1552,7 +1555,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             <path d="m16.1 13.3-1.45-1.45q.225-1.175-.675-2.2-.9-1.025-2.325-.8L10.2 7.4q.425-.2.862-.3Q11.5 7 12 7q1.875 0 3.188 1.312Q16.5 9.625 16.5 11.5q0 .5-.1.938-.1.437-.3.862Zm3.2 3.15-1.45-1.4q.95-.725 1.688-1.588.737-.862 1.262-1.962-1.25-2.525-3.588-4.013Q14.875 6 12 6q-.725 0-1.425.1-.7.1-1.375.3L7.65 4.85q1.025-.425 2.1-.638Q10.825 4 12 4q3.775 0 6.725 2.087Q21.675 8.175 23 11.5q-.575 1.475-1.512 2.738Q20.55 15.5 19.3 16.45Zm.5 6.15-4.2-4.15q-.875.275-1.762.413Q12.95 19 12 19q-3.775 0-6.725-2.087Q2.325 14.825 1 11.5q.525-1.325 1.325-2.463Q3.125 7.9 4.15 7L1.4 4.2l1.4-1.4 18.4 18.4ZM5.55 8.4q-.725.65-1.325 1.425T3.2 11.5q1.25 2.525 3.587 4.012Q9.125 17 12 17q.5 0 .975-.062.475-.063.975-.138l-.9-.95q-.275.075-.525.112Q12.275 16 12 16q-1.875 0-3.188-1.312Q7.5 13.375 7.5 11.5q0-.275.037-.525.038-.25.113-.525Zm7.975 2.325ZM9.75 12.6Z" />
           </svg>
         </div>
-        <div className="flex items-center space-x-4" id="blur_1_div">
+        <div className="flex flex-wrap items-center gap-4" id="blur_1_div">
           <div
             onClick={(element) => {
               const target = element.target as Element;
@@ -1613,18 +1616,10 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                 }} />
             </div>
           </div>
-          <div
-            className="space-y-1 font-medium text-gray-900 dark:text-white uppercase w-full"
-            style={{
-              fontFamily:
-                "Ginto,system-ui,-apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif",
-
-              letterSpacing: "0.06em",
-            }}
-          >
+          <div className="min-w-0 flex-1 text-gray-900 dark:text-white">
             <div>
-              <div className="lg:flex md:flex items-center text-gray-900 dark:text-white space-y-1">
-                <p className="text-xl md:text-2xl lg:text-3xl mr-3.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="break-all text-xl font-semibold md:text-2xl">
                   {data?.user?.username}
                   {data?.user?.discriminator &&
                     "#" + data?.user?.discriminator.toString().padStart(4, "0")}
@@ -2225,8 +2220,8 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
           </div>
         </div>
       </div>
-      <div className="lg:grid md:grid grid-rows-2 grid-flow-col gap-4 lg:mx-10 md:mx-8 mx-2 lg:mt-4  mt-2">
-        <div className="px-4 py-2 mb-2 lg:mb-0 bg-gray-300 dark:bg-[#2b2d31] animate__delay-1s rounded-lg row-span-3 relative group">
+      <div className="dashboard-section grid gap-4 md:grid-cols-12">
+        <div className="dashboard-card min-w-0 relative group md:col-span-8 md:row-span-2">
           <div
             id="blur_2"
             className="absolute right-[10px] top-[10px] z-[999999] lg:hidden md:hidden group-hover:block"
@@ -2368,39 +2363,16 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
               ) : (
                 ""
               )}
-              <div className="lg:flex items-center justify-center">
-                <div className="lg:mr-14 lg:mb-0 mb-2">
-                  <div
-                    className="text-gray-900 dark:text-white max-w-sm font-bold xl:text-5xl lg:text-3xl text-xl hidden lg:block uppercase"
-                    style={{
-                      fontFamily:
-                        "Ginto,system-ui,-apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif",
-                    }}
-                  >
-                    {data?.dataFile ? "Their" : "Your"}
-                    <br />
-                    {emojiType === "topEmojis"
-                      ? "Top"
-                      : emojiType === "topCustomEmojis"
-                        ? "Top Custom"
-                        : emojiType === "recentEmojis"
-                          ? "Recent"
-                          : "Top"}
-                    <br />
-                    Emojis
-                  </div>
-                  <div className="text-gray-900 dark:text-white max-w-sm font-bold lg:hidden text-2xl ">
-                    {data?.dataFile ? "Their" : "Your "}
-                    {emojiType === "topEmojis"
-                      ? " Top  "
-                      : emojiType === "topCustomEmojis"
-                        ? " Top Custom "
-                        : emojiType === "recentEmojis"
-                          ? " Recent "
-                          : null}{" "}
-                    Emojis
-                  </div>
-                </div>
+              <div className="grid gap-4">
+                <h2 className="dashboard-heading">
+                  {emojiType === "topEmojis"
+                    ? "Top emojis"
+                    : emojiType === "topCustomEmojis"
+                      ? "Top custom emojis"
+                      : emojiType === "recentEmojis"
+                        ? "Recent emojis"
+                        : "Emojis"}
+                </h2>
 
                 {!emojiType ? (
                   <span className="text-gray-900 dark:text-white text-lg font-bold w-full">
@@ -2410,7 +2382,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                 ) : (
                   ""
                 )}
-                <div className="grid xl:grid-cols-10 xl:gap-1 gap-2 grid-cols-6 justify-items-center ">
+                <div className="dashboard-emoji-grid grid grid-cols-5 justify-items-center gap-2 sm:grid-cols-8 xl:grid-cols-10">
                   {emojiType === "recentEmojis" ? (
                     <>
                       {data?.settings?.recentEmojis
@@ -2467,6 +2439,9 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                               </Tippy>)
                             );
                           } else {
+                            const shortcode = m.name.replace(/^:|:$/g, "");
+                            const emoji = (emojis as Record<string, string>)[shortcode]
+                              ?? (/\p{Emoji_Presentation}|\p{Extended_Pictographic}/u.test(shortcode) ? shortcode : "☺️");
                             return (
                               <Tippy
                                 zIndex={99999999999999}
@@ -2490,9 +2465,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                                 >
                                   {/* @ts-ignore */}
                                   <Twemoji>
-                                    {(emojis as any)[m.name]
-                                      ? (emojis as any)[m.name]
-                                      : m.name as any}
+                                    {emoji}
                                   </Twemoji>
                                 </div>
                               </Tippy>
@@ -2949,7 +2922,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             </div>
           </div>
         </div>
-        <div className="px-4 lg:mt-0 mt-2 py-2 bg-gray-300 dark:bg-[#2b2d31]  animate__delay-1s rounded-lg col-span-2 relative group">
+        <div className="dashboard-card min-w-0 relative group md:col-span-4">
           <div
             id="blur_3"
             className="absolute right-[10px] top-[10px] z-[999999] lg:hidden md:hidden group-hover:block"
@@ -2988,10 +2961,11 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             </svg>
           </div>
           <div id="blur_3_div">
+            <h2 className="dashboard-heading">Discord profile</h2>
             {data?.settings?.appearance?.theme ||
               data?.settings?.appearance?.developerMode ||
               data?.guilds ? (
-              <ul className="text-gray-900 dark:text-white lg:text-xl md:text-xl font-bold mt-2 ">
+              <ul className="mt-3 grid gap-2 text-sm font-medium">
                 {data?.settings?.appearance?.theme ? (
                   <li className="flex items-center">
                     <svg
@@ -3038,7 +3012,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                     <div className="inline-flex">
                       {data?.dataFile ? "They " : "You "}are in{" "}
                       {typeof data?.guilds === "number" ? (
-                        <p className="mx-1 font-extrabold text-blue-500">
+                        <p className="mx-1 font-bold text-indigo-600 dark:text-indigo-300">
                           {data?.guilds}
                         </p>
                       ) : (
@@ -3067,7 +3041,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                           }
                           animation="scale"
                         >
-                          <p className="mx-1 font-extrabold text-blue-500 cursor-pointer">
+                          <p className="mx-1 font-bold text-indigo-600 dark:text-indigo-300 cursor-pointer">
                             {Object.keys(data?.guilds).length}
                           </p>
                         </Tippy>
@@ -3088,7 +3062,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             )}
           </div>
         </div>
-        <div className="lg:mt-0 mt-2 md:mt-0 px-4 py-2 bg-gray-300 dark:bg-[#2b2d31] animate__delay-1s rounded-lg lg:row-span-2 md:row-span-1 col-span-2 row-span-2 relative group">
+        <div className="dashboard-card min-w-0 relative group md:col-span-4">
           <div
             id="blur_4"
             className="absolute right-[10px] top-[10px] z-[999999] lg:hidden md:hidden group-hover:block"
@@ -3127,7 +3101,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             </svg>
           </div>
           <div id="blur_4_div">
-            <h3 className="text-gray-900 dark:text-white font-bold text-xl mb-2 flex items-center uppercase">
+            <h3 className="dashboard-heading mb-3 flex items-center gap-2">
               {data?.dataFile ? "Their" : "Your"} Connections
               <Tippy
                 zIndex={99999999999999}
@@ -3713,7 +3687,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
           </div>
         </div>
       </div>
-      <div className="gap-4 lg:mx-10 md:mx-8 mx-2 lg:mt-4 md:mt-4 mt-2 relative group">
+      <div className="dashboard-section relative group" hidden={data.messagesUnavailable}>
         <div
           id="blur_5"
           className="absolute right-[10px] top-[10px] z-[999999] lg:hidden md:hidden group-hover:block"
@@ -3751,20 +3725,10 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
             <path d="m16.1 13.3-1.45-1.45q.225-1.175-.675-2.2-.9-1.025-2.325-.8L10.2 7.4q.425-.2.862-.3Q11.5 7 12 7q1.875 0 3.188 1.312Q16.5 9.625 16.5 11.5q0 .5-.1.938-.1.437-.3.862Zm3.2 3.15-1.45-1.4q.95-.725 1.688-1.588.737-.862 1.262-1.962-1.25-2.525-3.588-4.013Q14.875 6 12 6q-.725 0-1.425.1-.7.1-1.375.3L7.65 4.85q1.025-.425 2.1-.638Q10.825 4 12 4q3.775 0 6.725 2.087Q21.675 8.175 23 11.5q-.575 1.475-1.512 2.738Q20.55 15.5 19.3 16.45Zm.5 6.15-4.2-4.15q-.875.275-1.762.413Q12.95 19 12 19q-3.775 0-6.725-2.087Q2.325 14.825 1 11.5q.525-1.325 1.325-2.463Q3.125 7.9 4.15 7L1.4 4.2l1.4-1.4 18.4 18.4ZM5.55 8.4q-.725.65-1.325 1.425T3.2 11.5q1.25 2.525 3.587 4.012Q9.125 17 12 17q.5 0 .975-.062.475-.063.975-.138l-.9-.95q-.275.075-.525.112Q12.275 16 12 16q-1.875 0-3.188-1.312Q7.5 13.375 7.5 11.5q0-.275.037-.525.038-.25.113-.525Zm7.975 2.325ZM9.75 12.6Z" />
           </svg>
         </div>
-        <div className="px-4 py-2 bg-gray-300 dark:bg-[#2b2d31] animate__delay-1s rounded-lg text-center w-full">
+        <div className="dashboard-card text-center">
           <div id="blur_5_div_1">
             <div id="blur_5_div">
-              <span className="mb-2 font-bold text-blue-400 flex items-start justify-start w-full">
-                This feature is experimental, please report any issues to the
-                Discord server.
-              </span>
-              <span
-                className=" text-gray-900 dark:text-white lg:text-4xl md:text-3xl text-xl font-bold lg:flex md:flex sm:flex items-center"
-                style={{
-                  fontFamily:
-                    "Ginto,system-ui,-apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif",
-                }}
-              >
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <ul
                   className="flex items-center lg:mr-6 md:mr-6 sm:mr-6 mr-1 lg:text-lg md:text-lg text-sm font-mono lg:pb-0 md:pb-0 sm:pb-0 pb-1"
                   style={{
@@ -3917,7 +3881,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                     </Tippy>
                   </li>
                 </ul>
-                <p className="flex items-center">
+                <h2 className="dashboard-heading flex items-center">
                   Active{" "}
                   {graphOption === "hourly"
                     ? "Hours"
@@ -3970,14 +3934,15 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                       <path d="M10.625 17.375h2.75V11h-2.75ZM12 9.5q.65 0 1.075-.438Q13.5 8.625 13.5 8q0-.65-.425-1.075Q12.65 6.5 12 6.5q-.625 0-1.062.425Q10.5 7.35 10.5 8q0 .625.438 1.062.437.438 1.062.438Zm0 13.35q-2.275 0-4.25-.85t-3.438-2.312Q2.85 18.225 2 16.25q-.85-1.975-.85-4.25T2 7.75q.85-1.975 2.312-3.438Q5.775 2.85 7.75 2q1.975-.85 4.25-.85t4.25.85q1.975.85 3.438 2.312Q21.15 5.775 22 7.75q.85 1.975.85 4.25T22 16.25q-.85 1.975-2.312 3.438Q18.225 21.15 16.25 22q-1.975.85-4.25.85Z" />
                     </svg>
                   </Tippy>
-                </p>
-              </span>
+                </h2>
+              </div>
               <div className="row-span-3 ">
                 <div className="lg:mx-10 md:mx-8 mx-2">
-                  <HighchartsReact
+                  {!data.messagesUnavailable && <HighchartsReact
                     className="dark:fill-slate-900 fill-gray-300"
                     highcharts={Highcharts}
                     options={{
+                      colors: ["#818cf8"],
                       title: {
                         text: "",
                       },
@@ -4096,7 +4061,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                       ],
                       plotOptions: {
                         series: {
-                          fillColor: "rgba(124, 181, 236,0.1)",
+                          fillColor: "rgba(129, 140, 248, 0.12)",
                           marker: { enabled: false },
                           animation: {
                             duration: 10000,
@@ -4168,7 +4133,7 @@ export default function Data({ data, demo, loading, percent }: any): ReactElemen
                         zoomType: "x",
                       },
                     }}
-                  />
+                  />}
                 </div>
               </div>
             </div>

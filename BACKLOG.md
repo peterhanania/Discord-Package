@@ -14,11 +14,12 @@ Donner à Discord Package Explorer une interface sombre par défaut, avec des su
 - [x] Mettre à jour React et React DOM vers 19, Tailwind CSS vers 4 et pnpm vers 12. Vérifier le thème sombre, les réglages d'import, la démo et l'import partiel dans le navigateur.
 - [ ] Définir les couleurs de fond, de surface, de texte et de bordure, ainsi que l'accent bleu-violet. Fixer une échelle commune d'espacements et d'arrondis.
 - [ ] Harmoniser les boutons, cartes et champs avec des variantes cohérentes pour les actions principales et secondaires. Prévoir les états de survol, de focus clavier et de désactivation.
-- [ ] Revoir l'en-tête et l'accueil. Mettre en avant l'import de l'archive Discord et garder la démo facile à trouver.
+- [x] Revoir l'en-tête et l'accueil. Mettre en avant l'import de l'archive Discord et garder la démo facile à trouver. Intégrer les liens et l'avis de confidentialité au flux de la page.
 - [ ] Adapter la zone d'import aux petits écrans et rendre visibles les états de chargement, de progression et d'erreur.
 
 ## P2 — Tableau de bord et finitions
 
+- [x] Revoir le haut du tableau de bord avec une barre d'actions bleu-violet et des cartes arrondies pour le compte, les émojis et les connexions. Masquer le graphique d'activité pour les exports sans messages.
 - [ ] Appliquer la grille et les cartes aux statistiques. Adapter les graphiques au thème, y compris les axes, les légendes et les infobulles.
 - [ ] Harmoniser les réglages, les fenêtres de dialogue, les notifications et les écrans de chargement.
 - [ ] Étendre le thème aux pages secondaires, dont la confidentialité et la page 404.

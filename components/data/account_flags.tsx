@@ -1,46 +1,35 @@
-import AccountFlagData from "../json/account_flags.json";
 import Tippy from "@tippyjs/react";
-import Image from "next/image";
+import { IconFlag } from "@tabler/icons-react";
+import accountFlagData from "../json/account_flags.json";
 
-type AccountFlagDataType = {
-	[key: string]: Flag;
+type AccountFlag = {
+  description: string;
+  icon: string;
 };
 
-type Flag = {
-	description: string;
-	icon: string;
-	internalName?: string | null;
-	shift?: number | null;
-}
+const flags = accountFlagData as Record<string, AccountFlag | undefined>;
 
-type FlagDataProps = {
-	data: string[];
-};
+export default function AccountFlags({ data = [] }: { data?: string[] }) {
+  const visibleFlags = [...new Set(data)].flatMap((key) => {
+    const flag = flags[key];
+    return flag?.icon ? [{ key, description: flag.description }] : [];
+  });
 
-const flagData = AccountFlagData as AccountFlagDataType;
+  if (!visibleFlags.length) return null;
 
-export default function AccountFlags({ data }: FlagDataProps) {
-	return (
-        (<div className="flex flex-wrap items-center gap-1.5">
-            {data.map((flagKey: any) => {
-				if (!flagData[flagKey]) return null;
-
-				if (!flagData[flagKey]?.icon) return null;
-
-				return (
-                    (<Tippy
-						key={flagKey}
-						content={flagData[flagKey]?.description}>
-                        <div className="opacity-90 hover:opacity-100 relative w-6 h-6 sm:w-8 sm:h-8">
-							<Image
-                                src={flagData[flagKey]?.icon}
-                                alt={flagData[flagKey]?.description}
-                                fill
-                                sizes="100vw" />
-						</div>
-                    </Tippy>)
-                );
-			})}
-        </div>)
-    );
+  return (
+    <Tippy
+      trigger="mouseenter focus click"
+      content={
+        <ul className="grid gap-1 p-1 text-left">
+          {visibleFlags.map(({ key, description }) => <li key={key}>{description}</li>)}
+        </ul>
+      }
+    >
+      <button type="button" className="dashboard-flag-summary" aria-label="View account flags">
+        <IconFlag size={17} aria-hidden="true" />
+        {visibleFlags.length} account {visibleFlags.length === 1 ? "flag" : "flags"}
+      </button>
+    </Tippy>
+  );
 }
